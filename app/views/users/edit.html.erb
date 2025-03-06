@@ -1,0 +1,18 @@
+<%= form_with model: @user, url: users_path do |form| %>
+  <div>
+    <%= form.label :email, "Email: " %><br>
+    <%= form.email_field :email, placeholder: "johndoe@abc.com" %>
+  </div><br>
+
+  <div>
+    <%= form.label :username, "User name: " %><br>
+    <%= form.text_field :username, placeholder: "Your user name here" %>
+  </div><br>
+
+  <div>
+    <%= form.label :password, "Password: " %><br>
+    <%= form.password_field :password %>
+  </div><br>
+
+  <%= form.submit "Create account" %>
+<% end %>
