@@ -34,3 +34,30 @@
 
 <% end %>
 -->
+<%= form_with model: @user do |form| %>
+  <% if @user.errors.any? %>
+    <h3>Error in Form Submission</h3>
+    <ol>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ol>
+  <% end %>
+
+  <div>
+    <div><%= form.label :email, "Email: " %></div>
+    <%= form.email_field :email, placeholder: "johndoe@abc.com" %>
+  </div><br>
+
+  <div>
+    <div><%= form.label :username, "User name: " %></div>
+    <%= form.text_field :username, placeholder: "Your user name here" %>
+  </div><br>
+
+  <div>
+    <div><%= form.label :username, "User name: " %></div>
+    <%= form.password_field :password %>
+  </div><br>
+
+  <%= form.submit "Create account" %>
+<% end %>
